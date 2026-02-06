@@ -1,0 +1,26 @@
+% Inductor current and energy during one switching period
+
+fs = 100e3;
+T = 1/fs;
+t = linspace(0, T, 1000);
+
+Ipk = 6;
+I = Ipk * (t/T);    % Linear current ramp (ON time)
+
+L = 47e-6;
+E = 0.5 * L .* I.^2;
+
+figure;
+subplot(2,1,1)
+plot(t*1e6, I, 'LineWidth', 1.5)
+xlabel('Time (µs)')
+ylabel('Current (A)')
+title('Inductor Current (SMPS ON-time)')
+grid on
+
+subplot(2,1,2)
+plot(t*1e6, E, 'LineWidth', 1.5)
+xlabel('Time (µs)')
+ylabel('Energy (J)')
+title('Inductor Energy Storage')
+grid on
